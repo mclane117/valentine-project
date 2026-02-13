@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Floating hearts */
+        .heart-float {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 420px;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+        }
+
+        button {
+            background: #ff5e78;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #letter {
+            display: none;
+            margin-top: 20px;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-line;
+            min-height: 160px;
+        }
+
+        .heart-section {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .heart {
+            font-size: 42px;
+            cursor: pointer;
+            animation: pulse 1.4s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .bar {
+            background: #eee;
+            border-radius: 20px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 18px;
+            width: 0%;
+            background: #ff5e78;
+            transition: width 0.4s ease;
+        }
+
+        #message {
+            margin-top: 12px;
+            font-weight: 600;
+            color: #ff5e78;
+        }
+
+        #final {
+            display: none;
+            margin-top: 25px;
+            font-size: 22px;
+            color: #ff5e78;
+            animation: pop 0.6s ease forwards;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Music -->
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <button id="openBtn">Open when you're ready ❤️</button>
+
+        <div id="letter"></div>
+
+        <div class="heart-section">
+            <div class="heart" id="heart">❤️</div>
+
+            <div class="bar">
+                <div class="fill" id="fill"></div>
+            </div>
+
+            <div id="message"></div>
+        </div>
+
+        <div id="final">
+            Happy Valentine’s Day ❤️
+            <br>
+            I love you always.
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById("openBtn");
+        const letterDiv = document.getElementById("letter");
+        const heartSection = document.querySelector(".heart-section");
+        const fill = document.getElementById("fill");
+        const message = document.getElementById("message");
+        const finalMsg = document.getElementById("final");
+        const music = document.getElementById("music");
+
+        const letterText = `
+Hey Meghan,
+
+Babe I made this for you.
+Not because I had to,
+but because you mean everything to me.
+
+Every smile, every laugh,
+every moment with you
+makes my world brighter.
+
+Click the heart below ❤️
+`;
+
+        let index = 0;
+        let progress = 0;
+
+        const messages = {
+            20: "You make my days better 💕",
+            50: "You’re my safe place 🫶",
+            80: "I choose you, always ❤️"
+        };
+
+        openBtn.onclick = () => {
+            openBtn.style.display = "none";
+            letterDiv.style.display = "block";
+            music.play();
+            typeWriter();
+        };
+
+        function typeWriter() {
+            if (index < letterText.length) {
+                letterDiv.innerHTML += letterText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 35);
+            } else {
+                heartSection.style.display = "block";
+            }
+        }
+
+        document.getElementById("heart").onclick = () => {
+            if (progress < 100) {
+                progress += 10;
+                fill.style.width = progress + "%";
+
+                if (messages[progress]) {
+                    message.innerText = messages[progress];
+                }
+
+                if (progress === 100) {
+                    heartSection.style.display = "none";
+                    finalMsg.style.display = "block";
+                }
+            }
+        };
+
+        /* Floating hearts generator */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart-float";
+            heart.innerText = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        setInterval(createHeart, 600);
+    </script>
+
+</body>
+
+</html>
